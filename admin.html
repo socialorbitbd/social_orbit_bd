@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>👑 Admin Panel - সোশ্যাল অরবিট বিডি</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{font-family:'Noto Sans Bengali','Segoe UI',sans-serif;background:#0F172A;color:#fff;padding-bottom:0}
+.admin-header{background:linear-gradient(135deg,#FACC15,#EAB308);color:#0F172A;padding:24px 5%;box-shadow:0 4px 20px rgba(0,0,0,.3)}
+.admin-header-inner{max-width:1400px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+.admin-header h1{font-size:24px;font-weight:800;margin-bottom:4px}
+.admin-header .sub{font-size:13px;opacity:.75}
+.admin-header .admin-info{font-size:14px;font-weight:600}
+.admin-header .admin-info a{color:#0F172A;text-decoration:underline;font-weight:700;margin-left:6px}
+.admin-container{max-width:1400px;margin:0 auto;padding:30px 5%}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:24px}
+.stat-box{background:#1E293B;padding:18px;border-radius:12px;border:1px solid #334155;transition:.3s}
+.stat-box:hover{border-color:var(--accent)}
+.stat-box .label{color:#94A3B8;font-size:12px;margin-bottom:6px}
+.stat-box .value{font-size:24px;font-weight:800;color:var(--accent)}
+.stat-box .value.green{color:#10B981}
+.stat-box .value.red{color:#EF4444}
+.stat-box .value.blue{color:#3B82F6}
+.admin-card{background:#1E293B;padding:24px;border-radius:12px;border:1px solid #334155;margin-bottom:20px}
+.admin-card h3{color:var(--accent);font-size:18px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-weight:700}
+.admin-card h3 .sub{font-size:13px;color:#94A3B8;font-weight:400}
+.admin-table{width:100%;border-collapse:collapse;font-size:13px}
+.admin-table th{background:#0F172A;color:var(--accent);padding:12px 10px;text-align:left;font-weight:700;border-bottom:2px solid var(--accent);font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.admin-table td{padding:12px 10px;border-bottom:1px solid #334155;color:#E2E8F0;vertical-align:middle}
+.admin-table tr:hover{background:rgba(250,204,21,.05)}
+.status-badge{display:inline-block;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:.5px}
+.status-pending{background:#FACC15;color:#0F172A}
+.status-in_progress{background:#3B82F6;color:#fff}
+.status-approved{background:#10B981;color:#fff}
+.status-completed{background:#10B981;color:#fff}
+.status-rejected{background:#EF4444;color:#fff}
+.action-btns{display:flex;gap:6px;flex-wrap:wrap}
+.btn-approve{background:#10B981;color:#fff;padding:8px 14px;border:none;border-radius:6px;font-weight:700;cursor:pointer;font-size:12px;font-family:inherit;transition:.2s}
+.btn-approve:hover{background:#059669;transform:translateY(-1px)}
+.btn-complete{background:#3B82F6;color:#fff;padding:8px 14px;border:none;border-radius:6px;font-weight:700;cursor:pointer;font-size:12px;font-family:inherit;transition:.2s}
+.btn-complete:hover{background:#2563EB;transform:translateY(-1px)}
+.btn-reject{background:#EF4444;color:#fff;padding:8px 14px;border:none;border-radius:6px;font-weight:700;cursor:pointer;font-size:12px;font-family:inherit;transition:.2s}
+.btn-reject:hover{background:#DC2626;transform:translateY(-1px)}
+.btn-delete{background:#475569;color:#fff;padding:6px 12px;border:none;border-radius:6px;font-weight:600;cursor:pointer;font-size:12px;font-family:inherit}
+.btn-delete:hover{background:#64748B}
+.empty-state{text-align:center;padding:50px;color:#94A3B8}
+.empty-state .icon{font-size:60px;margin-bottom:14px;opacity:.4}
+.tab-bar{display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap;border-bottom:2px solid #334155}
+.tab-btn{padding:12px 18px;background:transparent;border:none;border-bottom:3px solid transparent;color:#94A3B8;font-weight:700;cursor:pointer;font-size:13px;font-family:inherit;transition:.2s}
+.tab-btn:hover{color:#E2E8F0}
+.tab-btn.active{color:var(--accent);border-bottom-color:var(--accent)}
+.tab-pane{display:none;animation:fadeIn .3s}
+.tab-pane.active{display:block}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.user-info{font-size:11px;color:#94A3B8;margin-top:2px}
+.amount-cell{font-weight:800;color:var(--accent);font-size:15px}
+.trx-cell,.link-cell{font-family:monospace;font-size:11px;background:#0F172A;padding:4px 8px;border-radius:4px;display:inline-block;color:#10B981;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.link-cell a{color:#10B981;text-decoration:none}
+.method-cell{background:#475569;padding:3px 8px;border-radius:4px;font-size:11px;display:inline-block;color:#fff;font-weight:600}
+td strong{color:#fff}
+.order-card{background:#0F172A;border-left:4px solid var(--accent);padding:14px;border-radius:8px;margin-bottom:10px;color:#E2E8F0;font-size:13px}
+.order-card .label{color:#94A3B8;font-size:11px;text-transform:uppercase}
+.order-card b{color:var(--accent)}
+.section-divider{height:1px;background:#334155;margin:20px 0}
+</style>
+</head>
+<body>
+
+<div class="admin-header">
+  <div class="admin-header-inner">
+    <div>
+      <h1>👑 অ্যাডমিন প্যানেল</h1>
+      <div class="sub">সোশ্যাল অরবিট বিডি — ম্যানুয়াল পেমেন্ট + অর্ডার ম্যানেজমেন্ট</div>
+    </div>
+    <div class="admin-info">
+      👑 <span id="adminName">Admin</span>
+      <a href="dashboard.html">📊 ড্যাশবোর্ড</a>
+      <a href="index.html">🏠 হোম</a>
+      <a href="#" onclick="logout();return false;">🚪 লগআউট</a>
+    </div>
+  </div>
+</div>
+
+<div class="admin-container">
+  <div class="stat-grid">
+    <div class="stat-box"><div class="label">⏳ পেন্ডিং অর্ডার</div><div class="value" id="statOrdersPending">০</div></div>
+    <div class="stat-box"><div class="label">🔄 ইন-প্রগ্রেস</div><div class="value blue" id="statOrdersInProg">০</div></div>
+    <div class="stat-box"><div class="label">✅ কমপ্লিটেড</div><div class="value green" id="statOrdersDone">০</div></div>
+    <div class="stat-box"><div class="label">⏳ পেন্ডিং পেমেন্ট</div><div class="value" id="statPending">০</div></div>
+    <div class="stat-box"><div class="label">👥 মোট ইউজার</div><div class="value" id="statUsers">০</div></div>
+    <div class="stat-box"><div class="label">💼 সিস্টেম ব্যালেন্স</div><div class="value green" id="statSystemBal">৳ ০</div></div>
+  </div>
+
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab('OrdersPending',this)">📦 পেন্ডিং অর্ডার</button>
+    <button class="tab-btn" onclick="switchTab('OrdersInProgress',this)">🔄 ইন-প্রগ্রেস</button>
+    <button class="tab-btn" onclick="switchTab('OrdersCompleted',this)">✅ কমপ্লিটেড</button>
+    <button class="tab-btn" onclick="switchTab('OrdersRejected',this)">❌ রিজেক্টেড</button>
+    <button class="tab-btn" onclick="switchTab('Pending',this)">⏳ পেন্ডিং পেমেন্ট</button>
+    <button class="tab-btn" onclick="switchTab('Approved',this)">💳 অ্যাপ্রুভড পেমেন্ট</button>
+    <button class="tab-btn" onclick="switchTab('Rejected',this)">🚫 রিজেক্টেড পেমেন্ট</button>
+    <button class="tab-btn" onclick="switchTab('Users',this)">👥 ইউজার লিস্ট</button>
+  </div>
+
+  <div id="paneOrdersPending" class="tab-pane active">
+    <div class="admin-card">
+      <h3>📦 পেন্ডিং অর্ডার — কালেক্ট ও সম্পন্ন করুন <span class="sub">ক্লায়েন্টের লিংক সংগ্রহ করে অর্ডার কমপ্লিট করুন</span></h3>
+      <div id="ordersPendingList"></div>
+    </div>
+  </div>
+
+  <div id="paneOrdersInProgress" class="tab-pane">
+    <div class="admin-card">
+      <h3>🔄 ইন-প্রগ্রেস অর্ডার <span class="sub">কাজ চলছে — শেষ হলে Complete চাপুন</span></h3>
+      <div id="ordersInProgressList"></div>
+    </div>
+  </div>
+
+  <div id="paneOrdersCompleted" class="tab-pane">
+    <div class="admin-card">
+      <h3>✅ কমপ্লিটেড অর্ডার <span class="sub">সফলভাবে ডেলিভারি হয়েছে</span></h3>
+      <div id="ordersCompletedList"></div>
+    </div>
+  </div>
+
+  <div id="paneOrdersRejected" class="tab-pane">
+    <div class="admin-card">
+      <h3>❌ রিজেক্টেড অর্ডার <span class="sub">টাকা ফেরত দেওয়া হয়েছে</span></h3>
+      <div id="ordersRejectedList"></div>
+    </div>
+  </div>
+
+  <div id="panePending" class="tab-pane">
+    <div class="admin-card">
+      <h3>⏳ পেন্ডিং পেমেন্ট রিভিউ <span class="sub">ভেরিফাই করে Accept বা Reject করুন</span></h3>
+      <div id="pendingList"></div>
+    </div>
+  </div>
+
+  <div id="paneApproved" class="tab-pane">
+    <div class="admin-card">
+      <h3>✅ অ্যাপ্রুভড পেমেন্ট হিস্টোরি <span class="sub">সফলভাবে ব্যালেন্স অ্যাড হয়েছে</span></h3>
+      <div id="approvedList"></div>
+    </div>
+  </div>
+
+  <div id="paneRejected" class="tab-pane">
+    <div class="admin-card">
+      <h3>❌ রিজেক্টেড পেমেন্ট হিস্টোরি <span class="sub">ব্যালেন্স অ্যাড হয়নি</span></h3>
+      <div id="rejectedList"></div>
+    </div>
+  </div>
+
+  <div id="paneUsers" class="tab-pane">
+    <div class="admin-card">
+      <h3>👥 সব ইউজার লিস্ট</h3>
+      <div id="usersList"></div>
+    </div>
+  </div>
+</div>
+
+<div style="background:#1E293B;color:#94A3B8;padding:20px;text-align:center;font-size:13px;border-top:1px solid #334155">
+  © ২০২৬ সোশ্যাল অরবিট বিডি — অ্যাডমিন প্যানেল | লগইন: <strong>admin@socialorbitbd.com / admin123</strong>
+</div>
+
+<script src="js/app.js"></script>
+<script>
+const admin = requireAdmin();
+
+if (admin) {
+  document.getElementById('adminName').textContent = admin.name;
+  renderAll();
+}
+
+function renderAll() {
+  renderStats();
+  renderOrdersPending();
+  renderOrdersInProgress();
+  renderOrdersCompleted();
+  renderOrdersRejected();
+  renderPending();
+  renderApproved();
+  renderRejected();
+  renderUsers();
+}
+
+function renderStats() {
+  const orders = getOrders();
+  document.getElementById('statOrdersPending').textContent = orders.filter(o => o.status === 'pending').length;
+  document.getElementById('statOrdersInProg').textContent = orders.filter(o => o.status === 'in_progress').length;
+  document.getElementById('statOrdersDone').textContent = orders.filter(o => o.status === 'completed').length;
+
+  const pays = getPendingPayments();
+  document.getElementById('statPending').textContent = pays.filter(p => p.status === 'pending').length;
+  const users = getUsers().filter(u => u.role !== 'admin');
+  document.getElementById('statUsers').textContent = users.length;
+  const sysBalance = users.reduce((s, u) => s + (u.balance || 0), 0);
+  document.getElementById('statSystemBal').textContent = '৳ ' + sysBalance.toLocaleString('en-IN');
+}
+
+function orderCard(o, mode) {
+  // mode: 'pending' | 'inProgress' | 'completed' | 'rejected'
+  const linkHTML = o.link
+    ? `<a class="link-cell" href="${o.link}" target="_blank" rel="noopener">${o.link}</a>`
+    : '<span class="link-cell">(লিংক নেই)</span>';
+
+  const copyBtn = o.link
+    ? `<button class="btn-complete" style="background:#475569" onclick="navigator.clipboard.writeText('${o.link}');alert('✅ লিংক কপি হয়েছে!\\n\\n'+'${o.link}')">📋 লিংক কপি</button>`
+    : '';
+
+  let actionHTML = '';
+  if (mode === 'pending') {
+    actionHTML = `
+      <div class="action-btns" style="margin-top:12px;gap:8px">
+        <button class="btn-complete" onclick="doStartOrder('${o.id}')">▶️ শুরু করুন</button>
+        <button class="btn-approve" onclick="doCompleteOrder('${o.id}')">✅ Complete</button>
+        ${copyBtn}
+        <button class="btn-reject" onclick="doRejectOrder('${o.id}')">❌ Reject (রিফান্ড)</button>
+      </div>
+      <div style="margin-top:8px;font-size:11px;color:#94A3B8">💡 ক্লায়েন্টের পেজে গিয়ে ফলোয়ার/লাইক যোগ করার পর ✅ Complete চাপুন</div>
+    `;
+  } else if (mode === 'inProgress') {
+    actionHTML = `
+      <div class="action-btns" style="margin-top:12px;gap:8px">
+        <button class="btn-approve" onclick="doCompleteOrder('${o.id}')">✅ Complete</button>
+        ${copyBtn}
+        <button class="btn-reject" onclick="doRejectOrder('${o.id}')">❌ Reject (রিফান্ড)</button>
+      </div>
+    `;
+  } else if (mode === 'completed' || mode === 'rejected') {
+    actionHTML = `
+      <div class="action-btns" style="margin-top:12px;gap:8px">
+        ${copyBtn}
+        <button class="btn-delete" onclick="doDeleteOrder('${o.id}')">🗑 মুছুন</button>
+      </div>
+    `;
+  }
+
+  const statusBadge = `<span class="status-badge status-${o.status}">${o.status.replace('_',' ')}</span>`;
+  const completedAt = o.completedAt ? '<div class="user-info">কমপ্লিট: ' + new Date(o.completedAt).toLocaleString('bn-BD') + '</div>' : '';
+
+  return `
+    <div class="order-card">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:8px">
+        <div>
+          <div style="font-weight:700;color:#fff;font-size:15px"><strong>${o.userName}</strong> — ${o.platform}</div>
+          <div class="user-info">${o.userEmail} · আইডি: ${o.orderId || o.id}</div>
+        </div>
+        <div>${statusBadge} ${completedAt}</div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-bottom:8px">
+        <div><span class="label">সার্ভিস:</span> <b>${o.serviceName}</b></div>
+        <div><span class="label">পরিমাণ:</span> <b>${o.quantity.toLocaleString('en-IN')}</b></div>
+        <div><span class="label">মূল্য:</span> <span class="amount-cell">৳ ${o.total}</span></div>
+        <div><span class="label">ডেলিভারি:</span> ${o.delivery}</div>
+      </div>
+      <div style="margin-top:8px"><span class="label">🔗 লিংক:</span> ${linkHTML}</div>
+      ${o.completionNote ? '<div style="margin-top:8px;font-size:12px;color:#94A3B8"><span class="label">নোট:</span> ' + o.completionNote + '</div>' : ''}
+      ${actionHTML}
+    </div>
+  `;
+}
+
+function renderOrdersPending() {
+  const all = getOrders().filter(o => o.status === 'pending');
+  const box = document.getElementById('ordersPendingList');
+  if (!all.length) {
+    box.innerHTML = '<div class="empty-state"><div class="icon">🎉</div><h3 style="color:#10B981">কোনো পেন্ডিং অর্ডার নেই!</h3><p>সব অর্ডার প্রসেস করা হয়ে গেছে।</p></div>';
+    return;
+  }
+  box.innerHTML = all.map(o => orderCard(o, 'pending')).join('');
+}
+
+function renderOrdersInProgress() {
+  const all = getOrders().filter(o => o.status === 'in_progress');
+  const box = document.getElementById('ordersInProgressList');
+  if (!all.length) {
+    box.innerHTML = '<div class="empty-state"><div class="icon">📭</div><p>কোনো ইন-প্রগ্রেস অর্ডার নেই।</p></div>';
+    return;
+  }
+  box.innerHTML = all.map(o => orderCard(o, 'inProgress')).join('');
+}
+
+function renderOrdersCompleted() {
+  const all = getOrders().filter(o => o.status === 'completed');
+  const box = document.getElementById('ordersCompletedList');
+  if (!all.length) {
+    box.innerHTML = '<div class="empty-state"><div class="icon">📋</div><p>এখনো কোনো কমপ্লিটেড অর্ডার নেই।</p></div>';
+    return;
+  }
+  box.innerHTML = all.map(o => orderCard(o, 'completed')).join('');
+}
+
+function renderOrdersRejected() {
+  const all = getOrders().filter(o => o.status === 'rejected');
+  const box = document.getElementById('ordersRejectedList');
+  if (!all.length) {
+    box.innerHTML = '<div class="empty-state"><div class="icon">📋</div><p>কোনো রিজেক্টেড অর্ডার নেই।</p></div>';
+    return;
+  }
+  box.innerHTML = all.map(o => orderCard(o, 'rejected')).join('');
+}
+
+function doStartOrder(id) {
+  if (!confirm('▶️ এই অর্ডারটি প্রসেস শুরু করবেন?')) return;
+  const r = startOrder(id);
+  if (!r.ok) { alert('❌ ' + r.msg); return; }
+  alert('▶️ অর্ডার ইন-প্রগ্রেসে!\n\nক্লায়েন্টের লিংকে গিয়ে কাজ শুরু করুন।');
+  renderAll();
+}
+
+function doCompleteOrder(id) {
+  const note = prompt('✅ সম্পন্ন হলে একটি নোট লিখুন (ঐচ্ছিক):', 'ডেলিভারি সম্পন্ন');
+  if (note === null) return;
+  const r = completeOrder(id, note || '');
+  if (!r.ok) { alert('❌ ' + r.msg); return; }
+  alert('✅ অর্ডার কমপ্লিট হয়েছে!\n\n👤 ক্লায়েন্ট: ' + r.order.userName + '\n📦 সার্ভিস: ' + r.order.serviceName + '\n🔢 পরিমাণ: ' + r.order.quantity);
+  renderAll();
+}
+
+function doRejectOrder(id) {
+  const reason = prompt('❌ রিজেক্ট করার কারণ লিখুন (টাকা ফেরত দেওয়া হবে):', 'সার্ভিস ডেলিভারি সম্ভব না');
+  if (reason === null) return;
+  const r = rejectOrder(id, reason || '');
+  if (!r.ok) { alert('❌ ' + r.msg); return; }
+  alert('❌ অর্ডার রিজেক্ট ও রিফান্ড সম্পন্ন!\n\n👤 ক্লায়েন্ট: ' + r.order.userName + '\n💰 ফেরত: ৳ ' + r.order.total);
+  renderAll();
+}
+
+function doDeleteOrder(id) {
+  if (!confirm('🗑 সত্যিই এই অর্ডার রেকর্ড ডিলিট করতে চান?')) return;
+  deleteOrder(id);
+  renderAll();
+}
+
+function paymentRow(p, showActions) {
+  return `<tr>
+    <td>
+      <strong>${p.userName}</strong>
+      <div class="user-info">${p.userEmail}</div>
+    </td>
+    <td><span class="method-cell">${p.method}</span></td>
+    <td><span class="amount-cell">৳ ${p.amount.toLocaleString('en-IN')}</span></td>
+    <td><span class="trx-cell">${p.trxId}</span></td>
+    <td><span class="trx-cell">${p.senderNumber}</span></td>
+    <td>
+      <div class="user-info">${new Date(p.submittedAt).toLocaleString('bn-BD')}</div>
+    </td>
+    <td>
+      <span class="status-badge status-${p.status}">${p.status}</span>
+      ${p.processedAt ? '<div class="user-info">ভেরিফাই: ' + new Date(p.processedAt).toLocaleString('bn-BD') + '</div>' : ''}
+    </td>
+    <td>${showActions ? `
+      <div class="action-btns">
+        <button class="btn-approve" onclick="doApprove('${p.id}')">✅ Accept</button>
+        <button class="btn-reject" onclick="doReject('${p.id}')">❌ Reject</button>
+      </div>` :
+      `<button class="btn-delete" onclick="doDelete('${p.id}')">🗑 মুছুন</button>`
+    }</td>
+  </tr>`;
+}
+
+function renderPending() {
+  const all = getPendingPayments().filter(p => p.status === 'pending');
+  const box = document.getElementById('pendingList');
+  if (!all.length) {
+    box.innerHTML = '<div class="empty-state"><div class="icon">🎉</div><h3 style="color:#10B981">কোনো পেন্ডিং পেমেন্ট নেই!</h3></div>';
+    return;
+  }
+  box.innerHTML = '<div style="overflow-x:auto"><table class="admin-table"><thead><tr><th>ক্লায়েন্ট</th><th>মেথড</th><th>পরিমাণ</th><th>TrxID</th><th>সেন্ডার নম্বর</th><th>সাবমিট</th><th>স্ট্যাটাস</th><th>অ্যাকশন</th></tr></thead><tbody>' +
+    all.map(p => paymentRow(p, true)).join('') +
+    '</tbody></table></div>';
+}
+
+function renderApproved() {
+  const all = getPendingPayments().filter(p => p.status === 'approved');
+  const box = document.getElementById('approvedList');
+  if (!all.length) {
+    box.innerHTML = '<div class="empty-state"><div class="icon">📋</div><p>এখনো কোনো অ্যাপ্রুভড পেমেন্ট নেই।</p></div>';
+    return;
+  }
+  box.innerHTML = '<div style="overflow-x:auto"><table class="admin-table"><thead><tr><th>ক্লায়েন্ট</th><th>মেথড</th><th>পরিমাণ</th><th>TrxID</th><th>সেন্ডার নম্বর</th><th>সাবমিট</th><th>স্ট্যাটাস</th><th>অ্যাকশন</th></tr></thead><tbody>' +
+    all.map(p => paymentRow(p, false)).join('') +
+    '</tbody></table></div>';
+}
+
+function renderRejected() {
+  const all = getPendingPayments().filter(p => p.status === 'rejected');
+  const box = document.getElementById('rejectedList');
+  if (!all.length) {
+    box.innerHTML = '<div class="empty-state"><div class="icon">📋</div><p>এখনো কোনো রিজেক্টেড পেমেন্ট নেই।</p></div>';
+    return;
+  }
+  box.innerHTML = '<div style="overflow-x:auto"><table class="admin-table"><thead><tr><th>ক্লায়েন্ট</th><th>মেথড</th><th>পরিমাণ</th><th>TrxID</th><th>সেন্ডার নম্বর</th><th>সাবমিট</th><th>স্ট্যাটাস</th><th>অ্যাকশন</th></tr></thead><tbody>' +
+    all.map(p => paymentRow(p, false)).join('') +
+    '</tbody></table></div>';
+}
+
+function renderUsers() {
+  const users = getUsers().filter(u => u.role !== 'admin');
+  const allPayments = getPendingPayments();
+  const box = document.getElementById('usersList');
+  if (!users.length) {
+    box.innerHTML = '<div class="empty-state"><div class="icon">👥</div><p>কোনো ইউজার নেই।</p></div>';
+    return;
+  }
+  box.innerHTML = '<div style="overflow-x:auto"><table class="admin-table"><thead><tr><th>নাম ও আইডি</th><th>ইমেইল</th><th>মোবাইল</th><th>বর্তমান ব্যালেন্স</th><th>মোট পেমেন্ট</th><th>যোগদান</th></tr></thead><tbody>' +
+    users.map(u => {
+      const userPays = allPayments.filter(p => p.userId === u.id);
+      const approvedCount = userPays.filter(p => p.status === 'approved').length;
+      return `<tr>
+        <td><strong>${u.name}</strong><div class="user-info">${u.id}</div></td>
+        <td>${u.email}</td>
+        <td>${u.phone}</td>
+        <td><span style="color:var(--accent);font-weight:800;font-size:16px">৳ ${(u.balance || 0).toLocaleString('en-IN')}</span></td>
+        <td>
+          <span style="background:var(--accent);color:#0F172A;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700;display:inline-block;margin-right:4px">${approvedCount} ✅</span>
+          <span style="background:#475569;color:#fff;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700;display:inline-block;margin-right:4px">${userPays.filter(p => p.status === 'pending').length} ⏳</span>
+          <span style="background:#475569;color:#fff;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700;display:inline-block">${userPays.filter(p => p.status === 'rejected').length} ❌</span>
+        </td>
+        <td><div class="user-info">${new Date(u.createdAt).toLocaleDateString('bn-BD')}<br>${new Date(u.createdAt).toLocaleTimeString('bn-BD')}</div></td>
+      </tr>`;
+    }).join('') +
+    '</tbody></table></div>';
+}
+
+function doApprove(id) {
+  if (!confirm('✅ নিশ্চিত Accept করতে চান?')) return;
+  const result = approvePayment(id);
+  if (result.ok) {
+    alert('✅ পেমেন্ট সফলভাবে অ্যাপ্রুভ!\n\n👤 ' + result.payment.userName + '\n💰 ৳ ' + result.payment.amount + ' ব্যালেন্সে যোগ হয়েছে।');
+    renderAll();
+  } else { alert('❌ ' + result.msg); }
+}
+
+function doReject(id) {
+  if (!confirm('❌ নিশ্চিত Reject করতে চান?')) return;
+  const result = rejectPayment(id);
+  if (result.ok) { alert('❌ পেমেন্ট রিজেক্ট করা হয়েছে।'); renderAll(); }
+  else { alert('❌ ' + result.msg); }
+}
+
+function doDelete(id) {
+  if (!confirm('🗑 মুছে ফেলতে চান?')) return;
+  deletePayment(id);
+  renderAll();
+}
+
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('pane' + name).classList.add('active');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>সাইন আপ - সোশ্যাল অরবিট বিডি</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>body{font-family:'Noto Sans Bengali','Segoe UI',sans-serif}</style>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav>
+  <div class="nav-wrap">
+    <a href="index.html" class="logo"><div class="logo-icon"> <img src="images/logo.png" width="100" height="auto"></div>Social Orbit BD</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">হোম</a></li>
+      <li><a href="services.html">সার্ভিস</a></li>
+      <li><a href="about.html">আমাদের সম্পর্কে</a></li>
+      <li><a href="contact.html">যোগাযোগ</a></li>
+      <li><a href="dashboard.html">ড্যাশবোর্ড</a></li>
+      <li class="auth-box"></li>
+    </ul>
+    <button class="menu-btn" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+  </div>
+</nav>
+
+<section>
+  <div class="container">
+    <div class="form-wrap">
+      <div class="form-card">
+        <h2>📝 ফ্রি একাউন্ট তৈরি করুন</h2>
+        <p class="subtitle">🎁 সাইন আপ করলেই পাবেন <strong style="color:#EAB308">৳ ১০ বোনাস</strong></p>
+        <div id="alertBox"></div>
+        <form onsubmit="doSignup(event)">
+          <div class="form-group"><label>পুরো নাম *</label><input type="text" id="name" required placeholder="আপনার নাম"></div>
+          <div class="form-group"><label>ইমেইল *</label><input type="email" id="email" required placeholder="example@mail.com"></div>
+          <div class="form-group"><label>মোবাইল নম্বর *</label><input type="tel" id="phone" required placeholder="+880 1XXX-XXXXXXX"></div>
+          <div class="form-group"><label>পাসওয়ার্ড * (মিনিমাম ৬ অক্ষর)</label><input type="password" id="password" required minlength="6" placeholder="••••••••"></div>
+          <div class="checkbox-row"><input type="checkbox" id="agree" required><label for="agree">আমি <a href="#" style="color:var(--primary)">শর্তাবলী</a> পড়েছি ও সম্মত আছি</label></div>
+          <button type="submit" class="submit-btn accent">🎉 একাউন্ট তৈরি করুন ও ৳ ১০ বোনাস নিন</button>
+        </form>
+        <div class="form-switch">ইতোমধ্যে একাউন্ট আছে? <a href="login.html">লগইন করুন</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="copyright">© ২০২৬ সোশ্যাল অরবিট বিডি | সকল অধিকার সংরক্ষিত</div>
+</footer>
+
+<script src="js/app.js"></script>
+<script>
+function doSignup(e){
+  e.preventDefault();
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const password = document.getElementById('password').value;
+  const result = signup(name, email, phone, password);
+  const box = document.getElementById('alertBox');
+  if(result.ok){
+    box.innerHTML = '<div class="alert alert-success">🎉 অভিনন্দন! একাউন্ট তৈরি হয়েছে। ৳ ১০ বোনাস যোগ হয়েছে। ড্যাশবোর্ডে যাচ্ছেন...</div>';
+    setTimeout(()=>{ window.location.href='dashboard.html'; }, 1500);
+  } else {
+    box.innerHTML = '<div class="alert alert-error">❌ '+result.msg+'</div>';
+  }
+}
+</script>
+</body>
+</html>

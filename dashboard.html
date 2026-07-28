@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ড্যাশবোর্ড - Social Orbit BD</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>body{font-family:'Noto Sans Bengali','Segoe UI',sans-serif;padding-bottom:0}</style>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.pending-card{background:linear-gradient(135deg,#FEF3C7,#FDE68A);border-left:4px solid var(--accent);padding:14px;border-radius:10px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.pending-card .left fwa;display:block}
+.pending-card .left strong{color:var(--dark);font-size:16px;display:block;margin-bottom:4px}
+.pending-card .left .meta{font-size:13px;color:var(--gray)}
+.pending-card .left .meta b{color:var(--dark)}
+.pending-card .right{text-align:right}
+.status-pill{display:inline-block;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700;letter-spacing:.3px}
+.sp-pending{background:#FACC15;color:#0F172A}
+.sp-approved{background:#10B981;color:#fff}
+.sp-rejected{background:#EF4444;color:#fff}
+.amt-big{font-size:20px;font-weight:800;color:var(--accent-dark);display:block;margin-bottom:4px}
+.timeline{font-size:11px;color:var(--gray);margin-top:6px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-wrap">
+    <a href="index.html" class="logo"><div class="logo-icon"> <img src="images/logo.png" width="100" height="auto"></div>Social Orbit BD</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">হোম</a></li>
+      <li><a href="services.html">সার্ভিস</a></li>
+      <li><a href="about.html">আমাদের সম্পর্কে</a></li>
+      <li><a href="contact.html">যোগাযোগ</a></li>
+      <li><a href="dashboard.html">ড্যাশবোর্ড</a></li>
+      <li class="auth-box"></li>
+    </ul>
+    <button class="menu-btn" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+  </div>
+</nav>
+
+<div class="dashboard">
+  <aside class="sidebar">
+    <h3>📊 মেনু</h3>
+    <a href="#" class="active" onclick="showPanel('overview',this);return false;">🏠 ওভারভিউ</a>
+    <a href="#" onclick="showPanel('payments',this);return false;">💳 পেমেন্ট</a>
+    <a href="#" onclick="showPanel('orders',this);return false;">📦 অর্ডার</a>
+    <a href="add-fund.html">➕ অ্যাড ফান্ড</a>
+    <a href="services.html">📋 সার্ভিস</a>
+    <a href="#" onclick="showPanel('profile',this);return false;">👤 প্রোফাইল</a>
+    <a href="#" onclick="logout();return false;" style="color:#EF4444;margin-top:30px">🚪 লগআউট</a>
+  </aside>
+
+  <main class="main-content">
+    <div class="welcome-bar">
+      <h2 id="welcomeName">👋 স্বাগতম!</h2>
+      <p>আপনার ড্যাশবোর্ডে সব কার্যক্রম দেখুন ও পরিচালনা করুন</p>
+    </div>
+
+    <div id="overviewPanel">
+      <div class="stats-grid">
+        <div class="stat-card"><div class="info"><div class="label">💰 বর্তমান ব্যালেন্স</div><div class="value" id="balanceDisplay" style="color:var(--success)">৳ ০</div></div><div class="icon">💰</div></div>
+        <div class="stat-card"><div class="info"><div class="label">⏳ পেন্ডিং পেমেন্ট</div><div class="value" id="pendingCount" style="color:var(--accent-dark)">০</div></div><div class="icon">⏳</div></div>
+        <div class="stat-card"><div class="info"><div class="label">✅ অ্যাপ্রুভড পেমেন্ট</div><div class="value" id="approvedCount" style="color:var(--success)">০</div></div><div class="icon">✅</div></div>
+        <div class="stat-card"><div class="info"><div class="label">📦 মোট অর্ডার</div><div class="value" id="ordersCount">০</div></div><div class="icon">📦</div></div>
+      </div>
+
+      <div class="panel-card" id="pendingPanel" style="display:none;background:linear-gradient(135deg,#FFFBEB,#FEF3C7);border:2px solid var(--accent)">
+        <h3 style="color:var(--accent-dark)">⏳ আপনার পেন্ডিং পেমেন্ট — অ্যাডমিন ভেরিফাই করছে</h3>
+        <p style="color:var(--gray);font-size:13px;margin-bottom:14px">নিচের পেমেন্টগুলো অ্যাডমিন ম্যানুয়ালি যাচাই করছে। ভেরিফাই হলে ব্যালেন্সে অ্যাড হবে।</p>
+        <div id="pendingPaymentsList"></div>
+      </div>
+
+      <div class="panel-card">
+        <h3>⚡ দ্রুত অ্যাকশন</h3>
+        <div style="display:flex;gap:14px;flex-wrap:wrap">
+          <a href="add-fund.html" style="background:var(--success);color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:700">➕ নতুন পেমেন্ট সাবমিট</a>
+          <a href="services.html" style="background:var(--primary);color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:700">📦 নতুন অর্ডার</a>
+          <a href="contact.html" style="background:var(--accent);color:var(--dark);padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:700">💬 সাপোর্ট</a>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <h3>📜 সাম্প্রতিক অ্যাপ্রুভড পেমেন্ট</h3>
+        <div id="recentDeposits"></div>
+      </div>
+    </div>
+
+    <div id="paymentsPanel" style="display:none">
+      <div class="panel-card">
+        <h3>💳 সব পেমেন্ট হিস্টোরি <a href="add-fund.html" class="btn-sm">+ নতুন পেমেন্ট</a></h3>
+        <div id="allPaymentsList"></div>
+      </div>
+    </div>
+
+    <div id="ordersPanel" style="display:none">
+      <div class="panel-card">
+        <h3>📦 অর্ডার লিস্ট <a href="services.html" class="btn-sm">+ নতুন অর্ডার</a></h3>
+        <div id="ordersList"></div>
+      </div>
+    </div>
+
+    <div id="profilePanel" style="display:none">
+      <div class="panel-card">
+        <h3>👤 আপনার প্রোফাইল</h3>
+        <div id="profileInfo"></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<footer>
+  <div class="copyright">© ২০২৬ সোশ্যাল অরবিট বিডি | সকল অধিকার সংরক্ষিত</div>
+</footer>
+
+<script src="js/app.js"></script>
+<script>
+const user = requireAuth();
+
+if (user) {
+  document.getElementById('welcomeName').textContent = '👋 স্বাগতম, ' + user.name + '!';
+  document.getElementById('balanceDisplay').textContent = '৳ ' + (user.balance || 0).toLocaleString('en-IN');
+
+  const myPayments = getUserPayments(user.id);
+  const pending = myPayments.filter(p => p.status === 'pending');
+  const approved = myPayments.filter(p => p.status === 'approved');
+  const rejected = myPayments.filter(p => p.status === 'rejected');
+
+  document.getElementById('pendingCount').textContent = pending.length;
+  document.getElementById('approvedCount').textContent = approved.length;
+  document.getElementById('ordersCount').textContent = (user.orders || []).length;
+
+  if (pending.length) {
+    document.getElementById('pendingPanel').style.display = 'block';
+    document.getElementById('pendingPaymentsList').innerHTML = pending.map(p => `
+      <div class="pending-card">
+        <div class="left">
+          <span class="amt-big">৳ ${p.amount.toLocaleString('en-IN')}</span>
+          <strong>${p.method} — মেথড</strong>
+          <div class="meta"><b>TrxID:</b> <span style="font-family:monospace">${p.trxId}</span></div>
+          <div class="meta"><b>সেন্ডার নম্বর:</b> ${p.senderNumber}</div>
+          <div class="timeline">📅 সাবমিট: ${new Date(p.submittedAt).toLocaleString('bn-BD')}</div>
+        </div>
+        <div class="right">
+          <span class="status-pill sp-pending">⏳ পেন্ডিং</span>
+          <div class="timeline" style="margin-top:8px">অ্যাডমিন ভেরিফাই<br>করার পর ব্যালেন্সে<br>অ্যাড হবে</div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  const rd = document.getElementById('recentDeposits');
+  const approvedDeposits = (user.deposits || []).slice(0, 3);
+  if (approvedDeposits.length) {
+    rd.innerHTML = '<div style="overflow-x:auto"><table style="width:100%;min-width:500px"><thead><tr><th>তারিখ</th><th>মেথড</th><th>পরিমাণ</th><th>TrxID</th><th>স্ট্যাটাস</th></tr></thead><tbody>' +
+      approvedDeposits.map(d => `<tr><td>${new Date(d.date).toLocaleString('bn-BD')}</td><td>${d.method}</td><td><strong style="color:var(--success);font-size:16px">৳ ${d.amount.toLocaleString('en-IN')}</strong></td><td style="font-size:12px;font-family:monospace">${d.trxId || '-'}</td><td><span class="badge">✅ ${d.status}</span></td></tr>`).join('') +
+      '</tbody></table></div>';
+  } else {
+    rd.innerHTML = '<div class="empty-state"><div class="icon">💰</div><p>এখনো কোনো অ্যাপ্রুভড পেমেন্ট নেই। <a href="add-fund.html" style="color:var(--primary);font-weight:700">নতুন পেমেন্ট সাবমিট করুন</a></p></div>';
+  }
+
+  const allP = document.getElementById('allPaymentsList');
+  if (myPayments.length) {
+    allP.innerHTML = '<div style="overflow-x:auto"><table style="width:100%;min-width:600px"><thead><tr><th>তারিখ</th><th>মেথড</th><th>পরিমাণ</th><th>TrxID</th><th>সেন্ডার</th><th>স্ট্যাটাস</th><th>প্রসেসড</th></tr></thead><tbody>' +
+      myPayments.map(p => {
+        const statusBadge = p.status === 'pending' ? '<span class="status-pill sp-pending">⏳ Pending</span>' :
+          p.status === 'approved' ? '<span class="status-pill sp-approved">✅ Approved</span>' :
+          '<span class="status-pill sp-rejected">❌ Rejected</span>';
+        return `<tr>
+          <td>${new Date(p.submittedAt).toLocaleString('bn-BD')}</td>
+          <td>${p.method}</td>
+          <td><strong style="color:var(--accent-dark);font-size:16px">৳ ${p.amount.toLocaleString('en-IN')}</strong></td>
+          <td style="font-family:monospace;font-size:12px">${p.trxId}</td>
+          <td style="font-family:monospace;font-size:12px">${p.senderNumber}</td>
+          <td>${statusBadge}</td>
+          <td style="font-size:12px">${p.processedAt ? new Date(p.processedAt).toLocaleString('bn-BD') : '<em style="color:var(--gray)">-- অপেক্ষমাণ --</em>'}</td>
+        </tr>`;
+      }).join('') +
+      '</tbody></table></div>';
+  } else {
+    allP.innerHTML = '<div class="empty-state"><div class="icon">💳</div><p>কোনো পেমেন্ট নেই। <a href="add-fund.html" style="color:var(--primary);font-weight:700">প্রথম পেমেন্ট করুন</a></p></div>';
+  }
+
+  const ol = document.getElementById('ordersList');
+  // Read live order status from global queue (most up-to-date)
+  const liveOrders = getUserOrdersFromQueue(user.id);
+  const orders = liveOrders.length ? liveOrders : (user.orders || []);
+  ol.innerHTML = orders.length
+    ? '<div style="overflow-x:auto"><table style="width:100%;min-width:700px"><thead><tr><th>তারিখ</th><th>প্ল্যাটফর্ম/সার্ভিস</th><th>লিংক</th><th>পরিমাণ</th><th>মোট</th><th>স্ট্যাটাস</th></tr></thead><tbody>' +
+    orders.map(o => {
+      const statusBadge = o.status === 'completed' ? '<span class="status-pill sp-approved">✅ কমপ্লিটেড</span>' :
+        o.status === 'rejected' ? '<span class="status-pill sp-rejected">❌ রিজেক্টেড</span>' :
+        o.status === 'in_progress' ? '<span class="status-pill" style="background:#3B82F6;color:#fff">🔄 ইন-প্রগ্রেস</span>' :
+        '<span class="status-pill sp-pending">⏳ পেন্ডিং</span>';
+      const submittedAt = o.submittedAt || o.date;
+      const platform = o.platform ? '<small style="display:block;color:var(--gray)">' + o.platform + '</small>' : '';
+      return `<tr>
+        <td>${new Date(submittedAt).toLocaleString('bn-BD')}</td>
+        <td>${o.serviceName || o.service}${platform}</td>
+        <td style="font-size:11px;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><a href="${o.link}" target="_blank" rel="noopener" style="color:var(--primary)">${o.link}</a></td>
+        <td>${o.quantity.toLocaleString('en-IN')}</td>
+        <td><strong style="color:var(--accent-dark)">৳ ${o.total}</strong></td>
+        <td>${statusBadge}</td>
+      </tr>`;
+    }).join('') +
+    '</tbody></table></div>'
+    : '<div class="empty-state"><div class="icon">📦</div><p>এখনো কোনো অর্ডার নেই। <a href="services.html" style="color:var(--primary);font-weight:700">প্রথম অর্ডার করুন</a></p></div>';
+
+  document.getElementById('profileInfo').innerHTML = `
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px">
+      <div><div style="color:var(--gray);font-size:13px">পুরো নাম</div><div style="font-weight:700;font-size:18px">${user.name}</div></div>
+      <div><div style="color:var(--gray);font-size:13px">ইমেইল</div><div style="font-weight:700;font-size:18px">${user.email}</div></div>
+      <div><div style="color:var(--gray);font-size:13px">মোবাইল</div><div style="font-weight:700;font-size:18px">${user.phone}</div></div>
+      <div><div style="color:var(--gray);font-size:13px">বর্তমান ব্যালেন্স</div><div style="font-weight:800;font-size:20px;color:var(--success)">৳ ${(user.balance || 0).toLocaleString('en-IN')}</div></div>
+      <div><div style="color:var(--gray);font-size:13px">ইউজার আইডি</div><div style="font-weight:600;font-size:14px">${user.id}</div></div>
+      <div><div style="color:var(--gray);font-size:13px">যোগদানের তারিখ</div><div style="font-weight:600;font-size:14px">${new Date(user.createdAt).toLocaleString('bn-BD')}</div></div>
+    </div>`;
+}
+
+function showPanel(name, el) {
+  document.querySelectorAll('.sidebar a').forEach(a => a.classList.remove('active'));
+  if (el) el.classList.add('active');
+  ['overviewPanel', 'paymentsPanel', 'ordersPanel', 'profilePanel'].forEach(p => {
+    const x = document.getElementById(p);
+    if (x) x.style.display = 'none';
+  });
+  const target = { overview: 'overviewPanel', payments: 'paymentsPanel', orders: 'ordersPanel', profile: 'profilePanel' }[name];
+  if (target) document.getElementById(target).style.display = 'block';
+}
+</script>
+</body>
+</html>

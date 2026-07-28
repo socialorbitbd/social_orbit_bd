@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>যোগাযোগ - সোশ্যাল অরবিট বিডি</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>body{font-family:'Noto Sans Bengali','Segoe UI',sans-serif}</style>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav>
+  <div class="nav-wrap">
+    <a href="index.html" class="logo"><div class="logo-icon"> <img src="images/logo.png" width="100" height="auto"></div>Social Orbit BD</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">হোম</a></li>
+      <li><a href="services.html">সার্ভিস</a></li>
+      <li><a href="about.html">আমাদের সম্পর্কে</a></li>
+      <li><a href="contact.html">যোগাযোগ</a></li>
+      <li><a href="dashboard.html">ড্যাশবোর্ড</a></li>
+      <li class="auth-box"></li>
+    </ul>
+    <button class="menu-btn" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+  </div>
+</nav>
+
+<section>
+  <div class="container">
+    <div class="section-title">
+      <h2>✉️ আমাদের সাথে যোগাযোগ করুন</h2>
+      <p>যেকোনো প্রশ্নে আমরা সবসময় আছি আপনার পাশে</p>
+    </div>
+
+    <div class="contact-grid" style="margin-bottom:40px">
+      <div class="contact-card"><div class="contact-icon">📱</div><h3>WhatsApp</h3><a href="https://wa.me/8801627968107">+8801627968107</a><p style="margin-top:10px;font-size:13px;color:var(--gray)">২৪/৭ লাইভ সাপোর্ট</p></div>
+      <div class="contact-card"><div class="contact-icon">📧</div><h3>ইমেইল</h3><a href="mailto:socialorbitbd@gmail.com">socialorbitbd@gmail.com</a><p style="margin-top:10px;font-size:13px;color:var(--gray)">২৪ ঘণ্টায় রিপ্লাই</p></div>
+      <div class="contact-card"><div class="contact-icon">💬</div><h3>লাইভ চ্যাট</h3><p>লগইন করে প্যানেলে ২৪/৭</p></div>
+      <div class="contact-card"><div class="contact-icon">📘</div><h3>Facebook Page</h3><a href="https://www.facebook.com/profile.php?id=61576990205859">facebook.com/SocialOrbitBD</a></div>
+    </div>
+
+    <div class="form-wrap">
+      <div class="form-card">
+        <h2>💌 মেসেজ পাঠান</h2>
+        <p class="subtitle">আপনার মেসেজ পাঠান — আমরা শীঘ্রই রিপ্লাই দিব</p>
+        <form onsubmit="sendContact(event)">
+          <div class="form-group"><label>আপনার নাম *</label><input type="text" required placeholder="পুরো নাম"></div>
+          <div class="form-group"><label>ইমেইল *</label><input type="email" required placeholder="example@mail.com"></div>
+          <div class="form-group"><label>বিষয়</label>
+            <select>
+              <option>সাধারণ প্রশ্ন</option><option>অর্ডার সংক্রান্ত</option>
+              <option>পেমেন্ট সমস্যা</option><option>রিসেলার/পার্টনারশিপ</option><option>অন্যান্য</option>
+            </select>
+          </div>
+          <div class="form-group"><label>মেসেজ *</label><textarea required placeholder="আপনার মেসেজ লিখুন..."></textarea></div>
+          <button type="submit" class="submit-btn">📤 মেসেজ পাঠান</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="copyright">© ২০২৬ সোশ্যাল অরবিট বিডি | সকল অধিকার সংরক্ষিত</div>
+</footer>
+
+<script src="js/app.js"></script>
+<script>
+function sendContact(e){ e.preventDefault(); alert('✅ আপনার মেসেজ পাঠানো হয়েছে! শীঘ্রই রিপ্লাই পাবেন।'); e.target.reset(); }
+</script>
+</body>
+</html>

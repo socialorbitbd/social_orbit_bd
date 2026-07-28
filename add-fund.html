@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>অ্যাড ফান্ড - Social Orbit BD</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>body{font-family:'Noto Sans Bengali','Segoe UI',sans-serif}</style>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.payment-info-box{padding:20px;background:linear-gradient(135deg,#EFF6FF,#DBEAFE);border:2px dashed var(--primary);border-radius:12px;margin-bottom:20px;text-align:center}
+.payment-info-box .pm-name{font-size:14px;color:var(--gray);margin-bottom:6px;font-weight:600}
+.payment-info-box .number{font-size:22px;font-weight:800;color:var(--primary);letter-spacing:1px;margin:10px 0;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.payment-info-box .type{background:var(--accent);color:var(--dark);padding:3px 10px;border-radius:6px;font-size:11px;font-weight:700;margin:0 4px}
+.copy-btn{background:var(--primary);color:#fff;padding:6px 14px;border-radius:6px;border:none;font-size:12px;cursor:pointer;font-weight:600;font-family:inherit}
+.copy-btn:hover{background:var(--primary-light)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-wrap">
+    <a href="index.html" class="logo"><div class="logo-icon"> <img src="images/logo.png" width="100" height="auto"></div>Social Orbit BD</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">হোম</a></li>
+      <li><a href="services.html">সার্ভিস</a></li>
+      <li><a href="about.html">আমাদের সম্পর্কে</a></li>
+      <li><a href="contact.html">যোগাযোগ</a></li>
+      <li><a href="dashboard.html">ড্যাশবোর্ড</a></li>
+      <li class="auth-box"></li>
+    </ul>
+    <button class="menu-btn" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+  </div>
+</nav>
+
+<section>
+  <div class="container" style="max-width:700px">
+    <div class="section-title">
+      <h2>💰 অ্যাড ফান্ড</h2>
+      <p>পেমেন্ট করে নিচের ফর্মে তথ্য দিন —</p>
+    </div>
+
+    <div class="alert alert-info">
+      ℹ️ <strong>গুরুত্বপূর্ণ নিয়ম:</strong>আপনি পেমেন্ট করে নিচের ফর্মে TrxID + সেন্ডার নম্বর + টাকার পরিমাণ(৳)  দিলে (সাধারণত 1–10 মিনিটে) ব্যালেন্স অ্যাড হবে। ড্যাশবোর্ডে স্ট্যাটাস দেখতে পারবেন।
+    </div>
+
+    <div id="alertBox"></div>
+
+    <div class="form-card" style="max-width:100%">
+      <h3 style="color:var(--primary);margin-bottom:16px;text-align:left">💳 পেমেন্ট মেথড সিলেক্ট করুন</h3>
+      <div class="payment-methods">
+        <div class="pm-card active" data-method="bKash" data-num="+8801627968107" data-type="Personal" onclick="selectPM(this)">
+          <div class="pm-icon">📱</div><div>bKash</div>
+        </div>
+        <div class="pm-card" data-method="Nagad" data-num="+8801324024548" data-type="Personal" onclick="selectPM(this)">
+          <div class="pm-icon">💰</div><div>Nagad</div>
+        </div>
+        <div class="pm-card" data-method="Rocket" data-num="+8801627968107" data-type="Personal" onclick="selectPM(this)">
+          <div class="pm-icon">🚀</div><div>Rocket</div>
+        </div>
+        <!--<div class="pm-card" data-method="Bank" data-num="DBBL A/C: 1234-567-890" data-type="Bank Transfer" onclick="selectPM(this)">
+          <div class="pm-icon">🏦</div><div>Bank</div>-->
+        </div>
+      </div>
+
+      <div id="paymentInfo" class="payment-info-box">
+        <p class="pm-name">📱 নিচের <span class="type" id="pmType">Personal</span> নম্বরে <strong id="pmName">bKash</strong> এ Send Money করুন:</p>
+        <div class="number" id="pmNumber">+8801627968107 <button class="copy-btn" onclick="copyNumber()">📋 কপি</button></div>
+        <p style="font-size:13px;color:var(--gray);margin-top:10px">⚠️ শুধুমাত্র Send Money ব্যবহার করুন। Payment করার পর নিচের ফর্ম পূরণ করুন।</p>
+      </div>
+
+      <form onsubmit="submitPendingPayment(event)">
+        <div class="form-group">
+          <label>টাকার পরিমাণ (৳) *</label>
+          <input type="number" id="amount" required min="50" placeholder="মিনিমাম ৳ ৫০">
+          <div class="amount-presets">
+            <button type="button" onclick="setAmt(100)">৳ ১০০</button>
+            <button type="button" onclick="setAmt(500)">৳ ৫০০</button>
+            <button type="button" onclick="setAmt(1000)">৳ ১,০০০</button>
+            <button type="button" onclick="setAmt(5000)">৳ ৫,০০০</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>আপনার সেন্ডার নম্বর (যেটা থেকে পাঠিয়েছেন) *</label>
+          <input type="tel" id="senderNumber" required placeholder="যেমন: 01712345678">
+        </div>
+        <div class="form-group">
+          <label>ট্রানজেকশন আইডি (TrxID) *</label>
+          <input type="text" id="trxId" required placeholder="যেমন: TRX123ABC456">
+        </div>
+        <button type="submit" class="submit-btn">📤 সাবমিট করুন</button>
+        <div class="form-note">⏳ সাবমিট করার পর ভেরিফাই করবে। ড্যাশবোর্ডে স্ট্যাটাস দেখতে পারবেন।</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="copyright">© ২০২৬ সোশ্যাল অরবিট বিডি | সকল অধিকার সংরক্ষিত</div>
+</footer>
+
+<script src="js/app.js"></script>
+<script>
+let selectedMethod = 'bKash';
+let selectedNum = '+8801627968107';
+let selectedType = 'Personal';
+
+function selectPM(el) {
+  document.querySelectorAll('.pm-card').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  selectedMethod = el.dataset.method;
+  selectedNum = el.dataset.num;
+  selectedType = el.dataset.type;
+  document.getElementById('pmName').textContent = selectedMethod;
+  document.getElementById('pmType').textContent = selectedType;
+  document.getElementById('pmNumber').innerHTML = selectedNum + ' <button type="button" class="copy-btn" onclick="copyNumber()">📋 কপি</button>';
+}
+
+function setAmt(v) { document.getElementById('amount').value = v; }
+
+function copyNumber() {
+  navigator.clipboard.writeText(selectedNum);
+  alert('✅ নম্বর কপি হয়েছে!');
+}
+
+function submitPendingPayment(e) {
+  e.preventDefault();
+  const user = requireAuth();
+  if (!user) return;
+  const amount = parseFloat(document.getElementById('amount').value);
+  const trxId = document.getElementById('trxId').value.trim();
+  const senderNumber = document.getElementById('senderNumber').value.trim();
+  if (amount < 50) {
+    showAlert('❌ মিনিমাম ৳ ৫০ সাবমিট করতে হবে', 'error');
+    return;
+  }
+  const payment = submitPayment(user, selectedMethod, amount, trxId, senderNumber);
+  showAlert('✅ ' + amount + ' টাকার পেমেন্ট সফলভাবে সাবমিট হয়েছে! TrxID: ' + payment.trxId + '। অ্যাডমিন শীঘ্রই ভেরিফাই করবে। ড্যাশবোর্ডে গিয়ে স্ট্যাটাস দেখুন।', 'success');
+  e.target.reset();
+  setTimeout(() => { window.location.href = 'dashboard.html'; }, 3000);
+}
+
+function showAlert(msg, type) {
+  document.getElementById('alertBox').innerHTML = '<div class="alert alert-' + (type === 'success' ? 'success' : 'error') + '">' + msg + '</div>';
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>

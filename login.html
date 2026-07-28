@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>লগইন - সোশ্যাল অরবিট বিডি</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>body{font-family:'Noto Sans Bengali','Segoe UI',sans-serif}</style>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav>
+  <div class="nav-wrap">
+    <a href="index.html" class="logo"><div class="logo-icon"> <img src="images/logo.png" width="60" height="auto"></div>Social Orbit BD</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">হোম</a></li>
+      <li><a href="services.html">সার্ভিস</a></li>
+      <li><a href="about.html">আমাদের সম্পর্কে</a></li>
+      <li><a href="contact.html">যোগাযোগ</a></li>
+      <li><a href="dashboard.html">ড্যাশবোর্ড</a></li>
+      <li class="auth-box"></li>
+    </ul>
+    <button class="menu-btn" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+  </div>
+</nav>
+
+<section>
+  <div class="container">
+    <div class="form-wrap">
+      <div class="form-card">
+        <h2>🔑 লগইন করুন</h2>
+        <p class="subtitle">আপনার একাউন্টে প্রবেশ করুন</p>
+        <div id="alertBox"></div>
+        <form onsubmit="doLogin(event)">
+          <div class="form-group"><label>ইমেইল *</label><input type="email" id="email" required placeholder="example@mail.com"></div>
+          <div class="form-group"><label>পাসওয়ার্ড *</label><input type="password" id="password" required placeholder="••••••••"></div>
+          <div class="checkbox-row"><input type="checkbox" id="remember"> <label for="remember">আমাকে মনে রাখুন</label></div>
+          <button type="submit" class="submit-btn">🔓 লগইন করুন</button>
+        </form>
+        <div class="form-switch">একাউন্ট নেই? <a href="signup.html">সাইন আপ করুন</a></div>
+        <div style="text-align:center;margin-top:20px;padding:14px;background:#FEF3C7;border-radius:8px;font-size:13px;color:#92400E;border:1px solid #FACC15">
+  
+      
+          <strong>ইউজার:</strong> প্রথমে <a href="signup.html" style="color:var(--primary)">সাইন আপ</a> করুন
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="copyright">© ২০২৬ সোশ্যাল অরবিট বিডি | সকল অধিকার সংরক্ষিত</div>
+</footer>
+
+<script src="js/app.js"></script>
+<script>
+function doLogin(e){
+  e.preventDefault();
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+  const result = login(email, password);
+  const box = document.getElementById('alertBox');
+  if(result.ok){
+    box.innerHTML = '<div class="alert alert-success">✅ সফলভাবে লগইন হয়েছে! ' + (result.user.role === 'admin' ? 'অ্যাডমিন প্যানেলে যাচ্ছেন...' : 'ড্যাশবোর্ডে যাচ্ছেন...') + '</div>';
+    setTimeout(()=>{
+      window.location.href = result.user.role === 'admin' ? 'admin.html' : 'dashboard.html';
+    }, 1200);
+  } else {
+    box.innerHTML = '<div class="alert alert-error">❌ '+result.msg+'</div>';
+  }
+}
+</script>
+</body>
+</html>
